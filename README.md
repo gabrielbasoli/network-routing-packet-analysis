@@ -30,19 +30,12 @@ The project is part of my practical learning journey in Cybersecurity, with a fo
 
 ## Network Topology
 
-```text
-PC0 (192.168.1.10)
-        |
-       SW1
-        |
-   G0/0 - R1 - G0/1
-                  |
-                 SW2
-                  |
-         PC1 (192.168.2.20)
-```
+![Network Topology](network-topology.png)
+
+*Illustrative diagram of the network implemented in Cisco Packet Tracer.*
 
 The network consists of two separate IPv4 subnets connected through a Cisco router.
+
 
 ## IP Addressing Table
 
