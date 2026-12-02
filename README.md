@@ -187,6 +187,96 @@ This laboratory provides a foundation for understanding normal network behavior 
 - Network troubleshooting
 - Technical documentation
 
+
+## Technical Evidence
+
+The following screenshots document the configuration, connectivity validation and packet analysis performed in Cisco Packet Tracer.
+
+### 1. Router Interface Status
+
+Command: `show ip interface brief`
+
+Both GigabitEthernet interfaces are correctly configured and operational (up/up), enabling communication between the two IPv4 networks.
+
+![Router Interface Status](evidence/router-interface-status.png)
+
+### 2. Routing Table
+
+Command: `show ip route`
+
+The routing table confirms that both IPv4 networks are directly connected to the router. No additional static routes are required for communication between these subnets.
+
+![Router Routing Table](evidence/router-routing-table.png)
+
+### 3. MAC Address Table
+
+Command: `show mac address-table`
+
+The switch dynamically learns source MAC addresses and associates them with their respective physical interfaces.
+
+![MAC Address Table](evidence/mac-address-table.png)
+
+### 4. ARP Table
+
+Command: `arp -a`
+
+The ARP table demonstrates the association between the default gateway IPv4 address and its corresponding MAC address. When communicating with a remote network, the host forwards Ethernet frames to its default gateway.
+
+![ARP Table](evidence/arp-table.png)
+
+### 5. ICMP Connectivity Test
+
+Command: `ping 192.168.2.20`
+
+Connectivity between PC0 and PC1 was successfully validated. After an initial timeout, subsequent tests achieved 0% packet loss, confirming successful inter-network communication.
+
+![ICMP Connectivity Test](evidence/icmp-connectivity-test.png)
+
+### 6. Inbound Packet Analysis
+
+The inbound ICMP Echo Request was inspected at the router using Simulation Mode.
+
+Observed characteristics:
+
+- Source IP: 192.168.1.10
+- Destination IP: 192.168.2.20
+- Source MAC: 000A.4124.2352
+- Destination MAC: 0001.6368.3801
+- TTL: 128
+- ICMP Type: 8 (Echo Request)
+
+![Inbound PDU](evidence/icmp-inbound-pdu.png)
+
+### 7. Outbound Packet Analysis
+
+After routing the packet, the router creates a new Ethernet frame for the destination network.
+
+Observed characteristics:
+
+- Source IP: 192.168.1.10
+- Destination IP: 192.168.2.20
+- Source MAC: 0001.6368.3802
+- Destination MAC: 0002.17DB.0EA7
+- TTL: 127
+- ICMP Type: 8 (Echo Request)
+
+![Outbound PDU](evidence/icmp-outbound-pdu.png)
+
+### Packet Analysis Summary
+
+| Field | Inbound | Outbound |
+|---|---|---|
+| Source IP | 192.168.1.10 | 192.168.1.10 |
+| Destination IP | 192.168.2.20 | 192.168.2.20 |
+| Source MAC | 000A.4124.2352 | 0001.6368.3802 |
+| Destination MAC | 0001.6368.3801 | 0002.17DB.0EA7 |
+| TTL | 128 | 127 |
+
+The analysis demonstrates that Ethernet MAC addresses change during routing, while the original source and destination IP addresses remain unchanged in this scenario. The router also decrements the TTL by one.
+
+These observations reinforce fundamental packet analysis skills relevant to Network Security, SOC operations, Blue Team and network troubleshooting.
+
+
 ## Project Status
 
 - Network topology configured
